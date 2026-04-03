@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+.page {
+  display: none;
+  padding: 60px 20px;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: red;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: pink;
+  color: black;
+}
+
+img {
+  width: 220px;
+  margin: 10px;
+  border-radius: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SONG -->
+<audio id="bgMusic">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>For My Swetha 💖</h1>
+  <p>I made this only for you ❤️</p>
+  <button onclick="startLove()">Tap to enter</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2>Our Memories 💕</h2>
+
+  <img src="photo1.jpg">
+  <img src="photo2.jpg">
+
+  <p>Every moment with you is my favorite ❤️</p>
+
+  <br><br>
+  <button onclick="nextPage(3)">Next ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h2>Happy Birthday My Love 🎂</h2>
+
+  <p>
+  Unnai naan meet pannadha munadi life la edho missing…  
+  Nee vandha apram dhaan purinjuchu 💖  
+  Nee dhaan en happiness ❤️  
+  Un illama naan illa 🥺  
+  </p>
+
+  <h3>No matter what happens… I will always choose you ❤️</h3>
+</div>
+
+<script>
+function startLove() {
+  // play music
+  let music = document.getElementById("bgMusic");
+  music.play();
+
+  // go to page 2
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+function nextPage(pageNumber) {
+  let pages = document.querySelectorAll(".page");
+  pages.forEach(p => p.classList.remove("active"));
+  document.getElementById("page" + pageNumber).classList.add("active");
+}
+</script>
+
+</body>
+</html>
